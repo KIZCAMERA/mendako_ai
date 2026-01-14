@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>感情をもつキャラクター プロトタイプ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- チャット入力 -->
+    <div id="chat-area">
+      <div class="input-wrapper">
+        <input type="text" id="userInput" placeholder="話しかけてみる…" />
+        <button id="sendBtn">↑</button>
+      </div>
+    </div>
+
+    <!-- キャラクター -->
+    <div id="character-area"> 
+      <div id="thought" class="thought hidden">
+        <img src="{{ url_for('static', filename='assets/e1554_0.png') }}" alt="思考吹き出し">
+        <p id="thoughtText"></p>
+      </div>
+
+      <img
+        id="tako"
+        src="{{ url_for('static', filename='assets/shinkai_mendako.png') }}"
+        alt="タコ"
+      >
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

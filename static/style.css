@@ -1,0 +1,216 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+  #5a6fb0 0%,
+  #2f4a7a 35%,
+  #162a4d 65%,
+  #071526 100%
+  );
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes godRay {
+  0% {
+    transform: rotate(-2deg) translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(2deg) translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-2deg) translateY(0);
+    opacity: 0.7;
+  }
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 10%;
+  background: linear-gradient(
+    to top,
+    #c9b58a,
+    #d9cba3
+  );
+  pointer-events: none;
+  z-index: 0; 
+}
+
+#app {
+  text-align: center;
+}
+
+
+#chat-area {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 3;
+}
+
+
+#character-area {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 200px;
+  text-align: center;
+  z-index: 3;
+}
+
+#tako {
+  width: 100%;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+#message {
+  margin-bottom: 10px;
+  color: #bebebe;
+  font-size: 18px;
+}
+
+
+#userInput {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #e8f1ff;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+
+#userInput:focus {
+  background: transparent;
+}
+
+#userInput::placeholder {
+  color: rgba(232,241,255,0.5);
+}
+
+#sendBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;           /* 丸 */
+  border: none;
+  background: rgba(255,255,255,0.18);
+  color: #e8f1ff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#sendBtn:hover {
+  background: rgba(255,255,255,0.28);
+}
+
+#sendBtn:active {
+  transform: scale(0.95);
+}
+
+@keyframes wobble {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-5deg); }
+  50%  { transform: rotate(5deg); }
+  75%  { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.wobble {
+  animation: wobble 0.6s ease;
+}
+
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 50vw;
+  max-width: 520px;
+  min-width: 300px;
+
+  padding: 6px 8px;
+  background: rgba(10, 20, 35, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-radius: 999px;
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+
+  transition: box-shadow 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.35),
+    inset 0 0 0 1.5px rgba(160,200,255,0.7),
+    0 0 12px rgba(120,180,255,0.35);
+}
+
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thought {
+  position: absolute;
+  bottom: 185px;          /* タコの頭の上 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  pointer-events: none;
+}
+
+.thought img {
+  width: 100%;
+  display: block;
+}
+
+.thought p {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 75%;
+  margin: 0;
+
+  font-size: 14px;
+  color: #333;
+  text-align: center;
+  line-height: 1.4;
+}
+
+
+.thought::before {
+  width: 10px;
+  height: 10px;
+  bottom: -14px;
+  left: 20px;
+}
+
+.thought::after {
+  width: 6px;
+  height: 6px;
+  bottom: -26px;
+  left: 12px;
+}
